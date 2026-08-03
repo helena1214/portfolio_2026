@@ -11,7 +11,7 @@ const socialLinks = [
   { name: 'GitHub', href: 'https://github.com/', icon: 'assets/github.svg' },
 ]
 
-function SocialLinks() {
+export function SocialLinks() {
   return (
     <div className="flex gap-3" aria-label="Social links">
       {socialLinks.map((social) => (
@@ -31,7 +31,7 @@ function App() {
         <nav className="flex items-center gap-5 text-sm sm:gap-8 sm:text-base" aria-label="Main navigation">
           <a className="hover:text-[#e63946]" href="#projects">Projects.</a>
           <a className="hidden hover:text-[#e63946] sm:block" href="#media">Related Medias.</a>
-          <a className="hidden hover:text-[#e63946] sm:block" href="#about">About Me.</a>
+          <a className="hidden hover:text-[#e63946] sm:block" href="about.html">About Me.</a>
           <SocialLinks />
         </nav>
       </header>
