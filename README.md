@@ -13,4 +13,4 @@ npm run dev
 
 ## GitHub Pages
 
-The workflow at `.github/workflows/deploy-pages.yml` deploys the production build after a push to `main`. In the repository settings, set **Pages** source to **GitHub Actions**.
+The workflow at `.github/workflows/deploy-pages.yml` deploys the production build after a push to `main`. Before the first run, open **Settings → Pages** in the GitHub repository and set **Source** to **GitHub Actions**. The workflow cannot enable Pages automatically with the default `GITHUB_TOKEN`.
