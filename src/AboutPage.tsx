@@ -1,12 +1,13 @@
 import { SocialLinks } from './App'
+import { asset, sitePath } from './site'
 
 const expertise = [
-  { icon: 'assets/icon-design-services.svg', title: 'Web Design', tools: 'Figma • Abobe XD', description: "Creating design sitemap, wireframes & prototypes according to users' needs and best pratices." },
-  { icon: 'assets/icon-code.svg', title: 'Frontend Development', tools: 'Html • Css • Bootstrap • Javascript • TailwindCSS', description: "Creating design sitemap, wireframes & prototypes according to users' needs and best pratices." },
-  { icon: 'assets/icon-person-search.svg', title: 'UX Research', description: 'Understanding user experience by creating user journey and performing usability study.' },
-  { icon: 'assets/icon-deployed-code-update.svg', title: 'Odoo Website Module Integration', tools: 'Qweb • Owl • Python', description: 'Developing & integrating Odoo website modules that fulfills Odoo techicial requirments.' },
-  { icon: 'assets/icon-design-services.svg', title: 'Email Template Design & Development', description: 'Creating email template for newsletter or marketing purpose, and ensure template is adapting to current mailbox technology standard.' },
-  { icon: 'assets/icon-responsive-layout.svg', title: 'Responsive Optimization', description: "Ensuring the website's layout and content adapt seamlessly to different screen sizes and devices for an optimal user experience with latest technology." },
+  { icon: asset('icon-design-services.svg'), title: 'Web Design', tools: 'Figma • Abobe XD', description: "Creating design sitemap, wireframes & prototypes according to users' needs and best pratices." },
+  { icon: asset('icon-code.svg'), title: 'Frontend Development', tools: 'Html • Css • Bootstrap • Javascript • TailwindCSS', description: "Creating design sitemap, wireframes & prototypes according to users' needs and best pratices." },
+  { icon: asset('icon-person-search.svg'), title: 'UX Research', description: 'Understanding user experience by creating user journey and performing usability study.' },
+  { icon: asset('icon-deployed-code-update.svg'), title: 'Odoo Website Module Integration', tools: 'Qweb • Owl • Python', description: 'Developing & integrating Odoo website modules that fulfills Odoo techicial requirments.' },
+  { icon: asset('icon-design-services.svg'), title: 'Email Template Design & Development', description: 'Creating email template for newsletter or marketing purpose, and ensure template is adapting to current mailbox technology standard.' },
+  { icon: asset('icon-responsive-layout.svg'), title: 'Responsive Optimization', description: "Ensuring the website's layout and content adapt seamlessly to different screen sizes and devices for an optimal user experience with latest technology." },
 ]
 
 const experience = [
@@ -19,10 +20,10 @@ const experience = [
 function Header() {
   return (
     <header className="sticky top-0 z-10 mx-auto flex w-full max-w-[1440px] items-center justify-between bg-[#fffdfb]/95 px-6 py-7 backdrop-blur md:px-16 lg:px-[120px] lg:py-[60px]">
-      <a className="font-mono text-xl sm:text-2xl" href="index.html">Helena Wong.</a>
+      <a className="font-mono text-xl sm:text-2xl" href={sitePath('/')}>Helena Wong.</a>
       <nav className="flex items-center gap-5 text-sm sm:gap-8 sm:text-base" aria-label="Main navigation">
-        <a className="hover:text-[#e63946]" href="index.html#projects">Projects.</a>
-        <a className="hidden hover:text-[#e63946] sm:block" href="index.html#media">Related Medias.</a>
+        <a className="hover:text-[#e63946]" href={sitePath('/#projects')}>Projects.</a>
+        <a className="hidden hover:text-[#e63946] sm:block" href={sitePath('/#media')}>Related Medias.</a>
         <span className="hidden text-[#e63946] sm:block">About Me.</span>
         <SocialLinks />
       </nav>
@@ -39,7 +40,7 @@ function AboutPage() {
     <main className="overflow-hidden bg-[#fffdfb] text-black">
       <Header />
       <section className="mx-auto flex min-h-[520px] max-w-[1440px] flex-col items-center justify-center px-6 pb-28 pt-20 text-center">
-        <img className="size-40 rounded-full object-cover object-[45%_25%] sm:size-[200px]" src="assets/about-avatar.jpeg" alt="Helena Wong" />
+        <img className="size-40 rounded-full object-cover object-[45%_25%] sm:size-[200px]" src={asset('about-avatar.jpeg')} alt="Helena Wong" />
         <h1 className="mt-10 font-display text-5xl font-bold tracking-[-0.055em] sm:text-6xl">Helena Wong<span className="text-[#e63946]">.</span></h1>
         <p className="mt-5 text-lg font-light sm:text-xl">A UI/UX Designer &amp; Frontend Developer.</p>
       </section>
@@ -87,7 +88,7 @@ function AboutPage() {
 
       <footer className="mx-auto flex max-w-[1440px] flex-col items-center gap-9 px-6 pb-16 text-center">
         <div className="flex flex-wrap justify-center gap-2 font-mono text-sm sm:text-base">
-          <a href="index.html">Home</a><span>•</span><a href="index.html#projects">Web Design Projects</a><span>•</span><a href="index.html#media">Related Media</a><span>•</span><span className="text-[#e63946]">About Me</span>
+          <a href={sitePath('/')}>Home</a><span>•</span><a href={sitePath('/#projects')}>Web Design Projects</a><span>•</span><a href={sitePath('/#media')}>Related Media</a><span>•</span><span className="text-[#e63946]">About Me</span>
         </div>
         <div className="flex flex-wrap justify-center gap-2 font-mono text-sm sm:text-base">
           <span>Curtis Australia</span><span>•</span><span>Sakaya</span><span>•</span><span>FloraForever</span><span>•</span><span>Capture</span><span>•</span><span>Susan Fashion</span>

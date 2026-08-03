@@ -1,6 +1,6 @@
 # Helena Wong Portfolio
 
-A Vite + React homepage styled with Tailwind CSS and based on the supplied Figma design.
+A Next.js + React portfolio site styled with Tailwind CSS and based on the supplied Figma design.
 
 ## Local development
 
@@ -10,6 +10,8 @@ Install a current Node.js LTS release, then run:
 npm install
 npm run dev
 ```
+
+The homepage is available at `/`, and the About Me page is available at `/about-me/`.
 
 ## GitHub Pages
 

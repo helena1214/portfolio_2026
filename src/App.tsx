@@ -1,14 +1,16 @@
+import { asset, sitePath } from './site'
+
 const projects = [
-  { name: 'Sakaya', image: 'assets/project-sakaya.png' },
-  { name: 'Project thumbnail', image: 'assets/project-03.png' },
-  { name: 'Project thumbnail', image: 'assets/project-04.png' },
-  { name: 'Project thumbnail', image: 'assets/project-05.png' },
+  { name: 'Sakaya', image: asset('project-sakaya.png') },
+  { name: 'Project thumbnail', image: asset('project-03.png') },
+  { name: 'Project thumbnail', image: asset('project-04.png') },
+  { name: 'Project thumbnail', image: asset('project-05.png') },
 ]
 
 const socialLinks = [
-  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/tszkwan-wong-8a83a1222/', icon: 'assets/linkedin.svg' },
-  { name: 'Twitter', href: 'https://twitter.com/HelenaWsims3', icon: 'assets/twitter.svg' },
-  { name: 'GitHub', href: 'https://github.com/', icon: 'assets/github.svg' },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/tszkwan-wong-8a83a1222/', icon: asset('linkedin.svg') },
+  { name: 'Twitter', href: 'https://twitter.com/HelenaWsims3', icon: asset('twitter.svg') },
+  { name: 'GitHub', href: 'https://github.com/', icon: asset('github.svg') },
 ]
 
 export function SocialLinks() {
@@ -31,7 +33,7 @@ function App() {
         <nav className="flex items-center gap-5 text-sm sm:gap-8 sm:text-base" aria-label="Main navigation">
           <a className="hover:text-[#e63946]" href="#projects">Projects.</a>
           <a className="hidden hover:text-[#e63946] sm:block" href="#media">Related Medias.</a>
-          <a className="hidden hover:text-[#e63946] sm:block" href="about.html">About Me.</a>
+          <a className="hidden hover:text-[#e63946] sm:block" href={sitePath('/about-me/')}>About Me.</a>
           <SocialLinks />
         </nav>
       </header>
@@ -43,7 +45,7 @@ function App() {
         <p className="mt-6 max-w-3xl text-lg font-light leading-relaxed text-[#737373] sm:text-xl lg:text-2xl">
           An experienced UI/UX Designer &amp; Frontend developer,<br className="hidden sm:block" /> Expertise on CMS-based website design, integration and development.
         </p>
-        <a className="mt-6 text-lg font-light underline-offset-4 hover:text-[#e63946] hover:underline" href="#about">More about me →</a>
+        <a className="mt-6 text-lg font-light underline-offset-4 hover:text-[#e63946] hover:underline" href={sitePath('/about-me/')}>More about me →</a>
       </section>
 
       <section id="projects" className="mx-auto max-w-[1002px] px-6 pb-32 lg:pb-48">
@@ -66,7 +68,7 @@ function App() {
             </div>
             <a className="mt-14 inline-flex bg-[#e63946] px-8 py-3 text-lg text-[#f5f5f5] transition hover:bg-black" href="#more-projects">See More →</a>
           </div>
-          <img className="aspect-square w-full rounded-lg object-cover shadow-[0_4px_4px_rgba(0,0,0,0.25)]" src="assets/project-curtis.png" alt="Curtis Australia website project" />
+          <img className="aspect-square w-full rounded-lg object-cover shadow-[0_4px_4px_rgba(0,0,0,0.25)]" src={asset('project-curtis.png')} alt="Curtis Australia website project" />
         </article>
 
         <div id="more-projects" className="mt-16 grid gap-10 sm:grid-cols-2 sm:gap-x-[43px] sm:gap-y-[60px]">
@@ -104,14 +106,14 @@ function App() {
             <h3 className="mt-2 max-w-sm font-display text-2xl font-bold tracking-[-0.03em]">Odoo Web Design Services 101 - Sitemap and Wireframing</h3>
             <p className="mt-5 max-w-sm font-light leading-relaxed text-[#737373]">Demonstrating design process from ideations, sitemapping and wireframing to introduce basic process of website designing.</p>
             <a className="absolute right-9 top-[392px] text-sm font-medium hover:text-[#e63946]" href="#top">See More →</a>
-            <img className="absolute bottom-0 left-0 h-[270px] w-full object-cover object-top" src="assets/media-webinar.png" alt="Odoo webinar preview" />
+            <img className="absolute bottom-0 left-0 h-[270px] w-full object-cover object-top" src={asset('media-webinar.png')} alt="Odoo webinar preview" />
           </article>
           <article className="relative h-[620px] overflow-hidden rounded-lg bg-gradient-to-b from-[#396bb4] to-[#5493ef] p-9 text-white">
             <p className="text-sm">Web designer expert - Linkedin Article</p>
             <h3 className="mt-2 max-w-sm font-display text-2xl font-bold tracking-[-0.03em]">Industry-leading Media Digitisation Service Capture.HK launches New Website using Odoo 16&apos;s Website and E-commerce Modules</h3>
             <p className="mt-5 max-w-sm font-light leading-relaxed">Explain design inspirations &amp; Odoo website builder features when creating Capture&apos;s new website.</p>
             <a className="absolute right-9 top-[392px] text-sm font-medium hover:opacity-70" href="#top">See More →</a>
-            <img className="absolute bottom-0 left-0 h-[270px] w-full object-cover object-top" src="assets/media-linkedin.png" alt="LinkedIn article preview" />
+            <img className="absolute bottom-0 left-0 h-[270px] w-full object-cover object-top" src={asset('media-linkedin.png')} alt="LinkedIn article preview" />
           </article>
         </div>
       </section>
@@ -120,7 +122,7 @@ function App() {
         <div>
           <p className="font-mono text-lg uppercase">Little fact about me.</p>
           <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-start">
-            <img className="size-24 rounded-full object-cover object-[45%_25%]" src="assets/helena.png" alt="Helena Wong" />
+            <img className="size-24 rounded-full object-cover object-[45%_25%]" src={asset('helena.png')} alt="Helena Wong" />
             <div>
               <h2 className="text-3xl">Hi! I am <span className="text-[#e63946]">Helena Wong</span>.</h2>
               <p className="mt-2 max-w-[560px] font-light leading-relaxed text-[#444]">A self-taught UI/UX designer and then find myself passionate in front-end development. So why not doing them both?</p>
