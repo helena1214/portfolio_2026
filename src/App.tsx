@@ -38,7 +38,7 @@ function App() {
         </nav>
       </header>
 
-      <section id="top" className="mx-auto flex min-h-[480px] max-w-[1440px] flex-col items-center justify-center px-6 py-24 text-center sm:min-h-[560px] lg:py-32">
+      <section id="hero-background" className="mx-auto flex min-h-[480px] max-w-[1440px] flex-col items-center justify-center px-6 py-24 text-center sm:min-h-[560px] lg:py-32">
         <h1 className="font-display text-5xl font-bold tracking-[-0.055em] sm:text-6xl lg:text-7xl">
           A Designer who <span className="font-mono text-[#e63946]">&lt;Code/&gt;</span>
         </h1>
@@ -105,14 +105,14 @@ function App() {
             <p className="text-sm font-light">Webinar talker - Odoo webinar series</p>
             <h3 className="mt-2 max-w-sm font-display text-2xl font-bold tracking-[-0.03em]">Odoo Web Design Services 101 - Sitemap and Wireframing</h3>
             <p className="mt-5 max-w-sm font-light leading-relaxed text-[#737373]">Demonstrating design process from ideations, sitemapping and wireframing to introduce basic process of website designing.</p>
-            <a className="absolute right-9 top-[392px] text-sm font-medium hover:text-[#e63946]" href="#top">See More →</a>
+            <a className="absolute right-9 top-[392px] text-sm font-medium hover:text-[#e63946]" href="https://www.youtube.com/watch?v=gH1bGeQwHLg&ab_channel=Odoo">See More →</a>
             <img className="absolute bottom-0 left-0 h-[270px] w-full object-cover object-top" src={asset('media-webinar.png')} alt="Odoo webinar preview" />
           </article>
           <article className="relative h-[620px] overflow-hidden rounded-lg bg-gradient-to-b from-[#396bb4] to-[#5493ef] p-9 text-white">
             <p className="text-sm">Web designer expert - Linkedin Article</p>
             <h3 className="mt-2 max-w-sm font-display text-2xl font-bold tracking-[-0.03em]">Industry-leading Media Digitisation Service Capture.HK launches New Website using Odoo 16&apos;s Website and E-commerce Modules</h3>
             <p className="mt-5 max-w-sm font-light leading-relaxed">Explain design inspirations &amp; Odoo website builder features when creating Capture&apos;s new website.</p>
-            <a className="absolute right-9 top-[392px] text-sm font-medium hover:opacity-70" href="#top">See More →</a>
+            <a className="absolute right-9 top-[392px] text-sm font-medium hover:opacity-70" href="https://www.linkedin.com/pulse/industry-leading-media-digitisation-service-capturehk-launches-new-website-using-odoo-16s-website-e-commerce-modules-helena-wong/">See More →</a>
             <img className="absolute bottom-0 left-0 h-[270px] w-full object-cover object-top" src={asset('media-linkedin.png')} alt="LinkedIn article preview" />
           </article>
         </div>
@@ -126,7 +126,7 @@ function App() {
             <div>
               <h2 className="text-3xl">Hi! I am <span className="text-[#e63946]">Helena Wong</span>.</h2>
               <p className="mt-2 max-w-[560px] font-light leading-relaxed text-[#444]">A self-taught UI/UX designer and then find myself passionate in front-end development. So why not doing them both?</p>
-              <p className="mt-2 font-light">Want to know more <a className="underline underline-offset-4 hover:text-[#e63946]" href="#top">About Me</a> ?</p>
+              <p className="mt-2 font-light">Want to know more <a className="underline underline-offset-4 hover:text-[#e63946]" href="/about-me">About Me</a> ?</p>
             </div>
           </div>
         </div>
