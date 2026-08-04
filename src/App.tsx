@@ -1,4 +1,5 @@
 import { asset, sitePath } from './site'
+import VantaNet from './VantaNet'
 
 const projects = [
   { name: 'Sakaya', image: asset('project-sakaya.png') },
@@ -38,14 +39,17 @@ function App() {
         </nav>
       </header>
 
-      <section id="hero-background" className="mx-auto flex min-h-[480px] max-w-[1440px] flex-col items-center justify-center px-6 py-24 text-center sm:min-h-[560px] lg:py-32">
-        <h1 className="font-display text-5xl font-bold tracking-[-0.055em] sm:text-6xl lg:text-7xl">
-          A Designer who <span className="font-mono text-[#e63946]">&lt;Code/&gt;</span>
-        </h1>
-        <p className="mt-6 max-w-3xl text-lg font-light leading-relaxed text-[#737373] sm:text-xl lg:text-2xl">
-          An experienced UI/UX Designer &amp; Frontend developer,<br className="hidden sm:block" /> Expertise on CMS-based website design, integration and development.
-        </p>
-        <a className="mt-6 text-lg font-light underline-offset-4 hover:text-[#e63946] hover:underline" href={sitePath('/about-me/')}>More about me →</a>
+      <section id="top" className="relative isolate mx-auto flex min-h-[480px] max-w-[1440px] flex-col items-center justify-center overflow-hidden bg-[#f1f1f5] px-6 py-24 text-center sm:min-h-[560px] lg:py-32">
+        <VantaNet />
+        <div className="relative z-10 flex flex-col items-center">
+          <h1 className="font-display text-5xl font-bold tracking-[-0.055em] sm:text-6xl lg:text-7xl">
+            A Designer who <span className="font-mono text-[#e63946]">&lt;Code/&gt;</span>
+          </h1>
+          <p className="mt-6 max-w-3xl text-lg font-light leading-relaxed text-[#737373] sm:text-xl lg:text-2xl">
+            An experienced UI/UX Designer &amp; Frontend developer,<br className="hidden sm:block" /> Expertise on CMS-based website design, integration and development.
+          </p>
+          <a className="mt-6 text-lg font-light underline-offset-4 hover:text-[#e63946] hover:underline" href={sitePath('/about-me/')}>More about me →</a>
+        </div>
       </section>
 
       <section id="projects" className="mx-auto max-w-[1002px] px-6 pb-32 lg:pb-48">
