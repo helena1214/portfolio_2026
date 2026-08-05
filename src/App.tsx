@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from 'react'
 import { asset, sitePath } from './site'
-import VantaNet from './VantaNet'
+// import VantaNet from './VantaNet'
+import { BubbleBackground } from '@/components/animate-ui/components/backgrounds/bubble';
 
 type ProjectCategory = 'business' | 'e-commerce'
 type ProjectFilter = 'all' | ProjectCategory
@@ -110,7 +111,7 @@ function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="flex flex-col gap-6">
       <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-white shadow-[0_3px_3px_rgba(0,0,0,0.25)]">
-        <img className={project.logo ? 'absolute bottom-0 left-0 h-[65%] w-full object-cover' : 'size-full object-cover'} src={project.image} alt={project.name} />
+        <img className={project.logo ? 'absolute bottom-0 left-0 h-[65%] w-full object-cover' : 'size-full object-cover transition-transform duration-500 ease-in-out hover:scale-110'} src={project.image} alt={project.name} />
         {project.logo && <img className="absolute left-1/2 top-[17%] h-auto w-[43%] -translate-x-1/2 object-contain" src={project.logo} alt="" />}
       </div>
       <div className="flex flex-col gap-4">
@@ -128,9 +129,8 @@ function App() {
   const filteredProjects = useMemo(() => activeFilter === 'all' ? projects : projects.filter((project) => project.category === activeFilter), [activeFilter])
 
   return (
-    <main className="overflow-hidden bg-[#fffdfb] text-black">
-      <section id="top">
-        <VantaNet />
+    <main className=" bg-[#fffdfb] text-black">
+      <BubbleBackground interactive={true} colors={{ first: "255,255,255", second: "221,74,255", third: "0,220,255", fourth: "200,50,50", fifth: "220,227,225", sixth: "196,196,196" }} className='absolute inset-0' />
         <header className="sticky top-0 z-10 mx-auto flex w-full max-w-[1440px] items-center justify-between px-6 py-7 backdrop-blur md:px-16 lg:px-[120px] lg:py-[60px]">
           <a className="font-mono text-xl sm:text-2xl" href="#top">Helena Wong.</a>
           <nav className="flex items-center gap-5 text-sm sm:gap-8 sm:text-base" aria-label="Main navigation">
@@ -140,21 +140,19 @@ function App() {
             <SocialLinks />
           </nav>
         </header>
-
-        <section id="hero" className="relative isolate mx-auto flex min-h-[448px] max-w-[1440px] flex-col justify-center overflow-hidden px-6 py-20 md:px-16 lg:px-[120px]">
-          
-          <div className="relative z-10 flex flex-col items-start">
+      
+        <section id="hero" className="pointer-events-none relative isolate mx-auto flex min-h-[448px] max-w-[1440px] flex-col justify-center overflow-hidden px-6 py-20 md:px-16 lg:px-[120px]">
+          <div className=" relative flex flex-col items-start">
             <h1 className="font-display text-5xl font-bold tracking-[-0.055em] sm:text-6xl">A Designer who <span className="font-mono text-[#e63946]">&lt;Code/&gt;</span></h1>
-            <p className="mt-6 text-lg font-light leading-relaxed text-[#737373] sm:text-2xl">An experienced UI/UX Designer &amp; Frontend developer,<br />Expertise on CMS-based website design, integration and development.</p>
-            <div className="mt-12 flex w-full flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
-              <a className="text-lg font-light underline-offset-4 hover:text-[#e63946] hover:underline" href={sitePath('/about-me/')}>More About Me →</a>
-              <ProjectFilters activeFilter={activeFilter} onChange={setActiveFilter} />
-            </div>
+            <p className="mt-6 text-lg font-light leading-relaxed text-stale-700 sm:text-2xl">An experienced UI/UX Designer &amp; Frontend developer,<br />Expertise on CMS-based website design, integration and development.</p>
           </div>
         </section>
-      </section>
-
-      <section id="projects" className="bg-[#fafafa]">
+        
+      <section id="projects" className="bg-[#fafafa] relative">
+        <div className="relative pt-12 mx-auto flex max-w-[1200px] flex-col items-start justify-end gap-6 sm:flex-row sm:items-center">
+            {/* <a className="text-lg font-light underline-offset-4 hover:text-[#e63946] hover:underline" href={sitePath('/about-me/')}>More About Me →</a> */}
+            <ProjectFilters activeFilter={activeFilter} onChange={setActiveFilter}/>
+          </div>
         <div className="mx-auto max-w-[1200px] px-6 py-20 md:px-16 lg:px-0 lg:py-[60px]">
           <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-[60px] lg:gap-y-14">
             {filteredProjects.map((project) => <ProjectCard project={project} key={project.name} />)}
@@ -163,7 +161,7 @@ function App() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1200px] px-6 py-24 text-center md:px-16 lg:px-0 lg:py-32">
+      <section className="mx-auto max-w-[1200px] px-6 py-16 text-center md:px-16 lg:px-0 lg:py-32">
         <h2 className="font-display text-3xl font-bold tracking-[-0.04em] sm:text-4xl">Why work with a <br />Designer with <span className="font-mono text-[#e63946]">&lt;development experience&gt;</span>?</h2>
         <div className="mt-16 grid gap-10 text-left md:grid-cols-3 md:gap-9">
           {[
