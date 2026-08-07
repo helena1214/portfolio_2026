@@ -2,70 +2,13 @@
 
 import { useMemo, useState } from 'react'
 import { asset, sitePath } from './site'
-// import VantaNet from './VantaNet'
+import { Header } from './Template'
 import { BubbleBackground } from '@/components/animate-ui/components/backgrounds/bubble';
-
-type ProjectCategory = 'business' | 'e-commerce'
-type ProjectFilter = 'all' | ProjectCategory
-
-type Project = {
-  name: string
-  description: string
-  category: ProjectCategory
-  tags: string[]
-  image: string
-  logo?: string
-}
-
-const projects: Project[] = [
-  {
-    name: 'OERP Canada',
-    description: "Toronto's top Odoo partnership website revamp and re-branding.",
-    category: 'business',
-    tags: ['Technology', 'Business'],
-    image: asset('project-toronto.png'),
-  },
-  {
-    name: 'Sakaya',
-    description: 'A sake dropshipping platform for worldwide sake customers.',
-    category: 'e-commerce',
-    tags: ['Wine', 'E-commerce'],
-    image: asset('project-sakaya-v2.png'),
-  },
-  {
-    name: 'Curtis Australia',
-    description: "Website revamp of Australia's hand-made jewellery & watch family business.",
-    category: 'e-commerce',
-    tags: ['Jewellery', 'E-commerce'],
-    image: asset('project-curtis-v2.png'),
-  },
-  {
-    name: 'Capture.HK',
-    description: 'Analogue media digitization services provider including photo album, photographs, digital media and videotape.',
-    category: 'business',
-    tags: ['Digitalise', 'Business'],
-    image: asset('project-capture.png'),
-  },
-  {
-    name: 'FloraForever',
-    description: 'A Herbarium Studio website for selling & teaching dry flower oil-preservation.',
-    category: 'e-commerce',
-    tags: ['Herbarium Studio', 'E-commerce'],
-    image: asset('project-herbarium.png'),
-  },
-  {
-    name: 'Labequip',
-    description: 'Laboratory equipment provider and quotation platform.',
-    category: 'business',
-    tags: ['Scientific', 'Business'],
-    image: asset('project-labequip.png'),
-    logo: asset('project-labequip-logo.png'),
-  },
-]
+import { Project, ProjectFilter, projects } from './data'
 
 const socialLinks = [
-  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/tszkwan-wong-8a83a1222/', icon: asset('linkedin-v2.svg') },
-  { name: 'GitHub', href: 'https://github.com/', icon: asset('github-v2.svg') },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/wongtszkwanhelena/', icon: asset('linkedin-v2.svg') },
+  { name: 'GitHub', href: 'https://github.com/helena1214/', icon: asset('github-v2.svg') },
 ]
 
 export function SocialLinks() {
@@ -88,7 +31,7 @@ function ProjectFilters({ activeFilter, onChange }: { activeFilter: ProjectFilte
   ]
 
   return (
-    <div className="flex flex-wrap items-center gap-2 sm:gap-5" aria-label="Project filters">
+    <div className="transition delay-150 duration-300 ease-in-out flex flex-wrap items-center gap-2 sm:gap-5" aria-label="Project filters">
       {filters.map((filter) => {
         const active = activeFilter === filter.value
         return (
@@ -131,15 +74,7 @@ function App() {
   return (
     <main className=" bg-[#fffdfb] text-black">
       <BubbleBackground interactive={true} colors={{ first: "255,255,255", second: "221,74,255", third: "0,220,255", fourth: "200,50,50", fifth: "220,227,225", sixth: "196,196,196" }} className='absolute inset-0' />
-        <header className="sticky top-0 z-10 mx-auto flex w-full max-w-[1440px] items-center justify-between px-6 py-7 backdrop-blur md:px-16 lg:px-[120px] lg:py-[60px]">
-          <a className="font-mono text-xl sm:text-2xl" href="#top">Helena Wong.</a>
-          <nav className="flex items-center gap-5 text-sm sm:gap-8 sm:text-base" aria-label="Main navigation">
-            <a className="hover:text-[#e63946]" href="#projects">Projects.</a>
-            <a className="hidden hover:text-[#e63946] sm:block" href="#media">Related Medias.</a>
-            <a className="hidden hover:text-[#e63946] sm:block" href={sitePath('/about-me/')}>About Me.</a>
-            <SocialLinks />
-          </nav>
-        </header>
+        <Header />
       
         <section id="hero" className="pointer-events-none relative isolate mx-auto flex min-h-[448px] max-w-[1440px] flex-col justify-center overflow-hidden px-6 py-20 md:px-16 lg:px-[120px]">
           <div className=" relative flex flex-col items-start">

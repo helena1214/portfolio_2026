@@ -1,5 +1,6 @@
 import { SocialLinks } from './App'
 import { asset, sitePath } from './site'
+import {Header} from './Template'
 
 const expertise = [
   { icon: asset('icon-design-services.svg'), title: 'Web Design', tools: 'Figma • Abobe XD', description: "Creating design sitemap, wireframes & prototypes according to users' needs and best pratices." },
@@ -17,19 +18,7 @@ const experience = [
   ['UI/UX Designer', 'Ming Pao Inc.', 'Design banners and thumbnail images according to requirements.'],
 ]
 
-function Header() {
-  return (
-    <header className="sticky top-0 z-10 mx-auto flex w-full max-w-[1440px] items-center justify-between bg-[#fffdfb]/95 px-6 py-7 backdrop-blur md:px-16 lg:px-[120px] lg:py-[60px]">
-      <a className="font-mono text-xl sm:text-2xl" href={sitePath('/')}>Helena Wong.</a>
-      <nav className="flex items-center gap-5 text-sm sm:gap-8 sm:text-base" aria-label="Main navigation">
-        <a className="hover:text-[#e63946]" href={sitePath('/#projects')}>Projects.</a>
-        <a className="hidden hover:text-[#e63946] sm:block" href={sitePath('/#media')}>Related Medias.</a>
-        <span className="hidden text-[#e63946] sm:block">About Me.</span>
-        <SocialLinks />
-      </nav>
-    </header>
-  )
-}
+
 
 function SectionHeading({ children }: { children: string }) {
   return <h2 className="shrink-0 text-center font-display text-3xl font-medium tracking-[-0.04em] sm:w-[260px] lg:w-[400px] lg:text-[32px]">{children}</h2>
@@ -90,11 +79,11 @@ function AboutPage() {
         <div className="flex flex-wrap justify-center gap-2 font-mono text-sm sm:text-base">
           <a href={sitePath('/')}>Home</a><span>•</span><a href={sitePath('/#projects')}>Web Design Projects</a><span>•</span><a href={sitePath('/#media')}>Related Media</a><span>•</span><span className="text-[#e63946]">About Me</span>
         </div>
-        <div className="flex flex-wrap justify-center gap-2 font-mono text-sm sm:text-base">
+        {/* <div className="flex flex-wrap justify-center gap-2 font-mono text-sm sm:text-base">
           <span>Curtis Australia</span><span>•</span><span>Sakaya</span><span>•</span><span>FloraForever</span><span>•</span><span>Capture</span><span>•</span><span>Susan Fashion</span>
-        </div>
+        </div> */}
         <div className="flex flex-col items-center gap-3">
-          <p className="font-mono text-xs uppercase text-[#737373]">Helena WONG © 2024. All rights reserved.</p>
+          <p className="font-mono text-xs uppercase text-[#737373]">Helena WONG © 2026. All rights reserved.</p>
           <SocialLinks />
         </div>
       </footer>
